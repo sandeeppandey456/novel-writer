@@ -87,6 +87,19 @@ const providers: ProviderInfo[] = [
             { id: 'gemma2-9b-it', name: 'Gemma 2 9B', contextLimit: '8K tokens' },
         ]
     },
+    {
+        id: 'nvidia',
+        name: 'NVIDIA NIM',
+        description: 'Kimi K2.5, Nemotron, DeepSeek R1',
+        models: [
+            { id: 'moonshotai/kimi-k2.5', name: 'Kimi K2.5 (Thinking)', contextLimit: '128K tokens' },
+            { id: 'nvidia/llama-3.3-nemotron-super-49b-v1', name: 'Nemotron Super 49B', contextLimit: '128K tokens' },
+            { id: 'nvidia/llama-3.1-nemotron-ultra-253b-v1', name: 'Nemotron Ultra 253B', contextLimit: '128K tokens' },
+            { id: 'mistralai/mistral-large-2-instruct', name: 'Mistral Large 2', contextLimit: '128K tokens' },
+            { id: 'qwen/qwen2.5-coder-32b-instruct', name: 'Qwen 2.5 Coder 32B', contextLimit: '32K tokens' },
+            { id: 'deepseek-ai/deepseek-r1', name: 'DeepSeek R1', contextLimit: '64K tokens' },
+        ]
+    },
 ]
 
 export default function Settings() {

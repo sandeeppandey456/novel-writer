@@ -22,6 +22,7 @@ const providers = [
     { id: 'anthropic', name: 'Anthropic', models: ['claude-3-5-sonnet-20241022', 'claude-3-opus-20240229'] },
     { id: 'xai', name: 'xAI', models: ['grok-2', 'grok-beta'] },
     { id: 'groq', name: 'Groq', models: ['llama-3.3-70b-versatile', 'mixtral-8x7b-32768'] },
+    { id: 'nvidia', name: 'NVIDIA NIM', models: ['moonshotai/kimi-k2.5', 'nvidia/llama-3.3-nemotron-super-49b-v1', 'deepseek-ai/deepseek-r1'] },
 ]
 
 const writingStyles = [
@@ -97,10 +98,10 @@ export default function NewProject() {
                     <div
                         key={s}
                         className={`h-2 rounded-full transition-all duration-300 ${s === step
-                                ? 'w-8 bg-gradient-to-r from-accent-500 to-primary-500'
-                                : s < step
-                                    ? 'w-4 bg-accent-500'
-                                    : 'w-4 bg-surface-700'
+                            ? 'w-8 bg-gradient-to-r from-accent-500 to-primary-500'
+                            : s < step
+                                ? 'w-4 bg-accent-500'
+                                : 'w-4 bg-surface-700'
                             }`}
                     />
                 ))}
@@ -173,8 +174,8 @@ export default function NewProject() {
                                         key={style.id}
                                         onClick={() => setFormData({ ...formData, writing_style: style.id })}
                                         className={`p-4 rounded-xl border text-left transition-all ${formData.writing_style === style.id
-                                                ? 'border-accent-500 bg-accent-500/10'
-                                                : 'border-surface-600 hover:border-surface-500'
+                                            ? 'border-accent-500 bg-accent-500/10'
+                                            : 'border-surface-600 hover:border-surface-500'
                                             }`}
                                     >
                                         <p className="font-medium text-surface-100">{style.name}</p>
@@ -252,8 +253,8 @@ export default function NewProject() {
                                         key={provider.id}
                                         onClick={() => handleProviderChange(provider.id)}
                                         className={`p-4 rounded-xl border text-center transition-all ${formData.llm_provider === provider.id
-                                                ? 'border-accent-500 bg-accent-500/10'
-                                                : 'border-surface-600 hover:border-surface-500'
+                                            ? 'border-accent-500 bg-accent-500/10'
+                                            : 'border-surface-600 hover:border-surface-500'
                                             }`}
                                     >
                                         <p className="font-medium text-surface-100">{provider.name}</p>
