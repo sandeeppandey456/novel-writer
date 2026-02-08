@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 
-from app.api import projects, outline, chapters, export, settings
+from app.api import projects, outline, chapters, export, settings, characters, worldbuilding, analytics, research
 from app.core.config import settings as app_settings
 from app.core.database import engine, Base
 
@@ -65,6 +65,11 @@ app.include_router(outline.router, prefix="/api/v1/projects", tags=["outline"])
 app.include_router(chapters.router, prefix="/api/v1/projects", tags=["chapters"])
 app.include_router(export.router, prefix="/api/v1/projects", tags=["export"])
 app.include_router(settings.router, prefix="/api/v1/settings", tags=["settings"])
+# New feature routers
+app.include_router(characters.router, prefix="/api/v1/projects", tags=["characters"])
+app.include_router(worldbuilding.router, prefix="/api/v1/projects", tags=["world-building"])
+app.include_router(analytics.router, prefix="/api/v1/projects", tags=["analytics"])
+app.include_router(research.router, prefix="/api/v1/projects", tags=["research"])
 
 logger.info("All routers registered successfully")
 

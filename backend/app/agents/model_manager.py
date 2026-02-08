@@ -41,6 +41,17 @@ class ModelManager:
         "groq": {
             "models": ["llama-3.3-70b-versatile", "mixtral-8x7b-32768"],
             "default": "llama-3.3-70b-versatile"
+        },
+        "nvidia": {
+            "models": [
+                "moonshotai/kimi-k2.5",                    # Kimi K2.5 with thinking mode
+                "nvidia/llama-3.3-nemotron-super-49b-v1",  # Nemotron Super 49B
+                "nvidia/llama-3.1-nemotron-ultra-253b-v1", # Nemotron Ultra 253B
+                "mistralai/mistral-large-2-instruct",      # Mistral Large 2
+                "qwen/qwen2.5-coder-32b-instruct",         # Qwen 2.5 Coder
+                "deepseek-ai/deepseek-r1",                 # DeepSeek R1
+            ],
+            "default": "moonshotai/kimi-k2.5"
         }
     }
     
@@ -81,7 +92,7 @@ class ModelManager:
         Get an Agno model instance for the specified provider.
         
         Args:
-            provider: LLM provider name (openai, google, anthropic, xai, groq)
+            provider: LLM provider name (openai, google, anthropic, xai, groq, nvidia)
             model_id: Optional specific model ID, uses default if not provided
             
         Returns:
@@ -128,6 +139,16 @@ class ModelManager:
             from agno.models.groq import Groq
             logger.info(f"🔧 [ModelManager] Initializing Groq model: {model_id}")
             return Groq(id=model_id, api_key=api_key)
+        
+        elif provider == "nvidia":
+            # NVIDIA NIM uses OpenAI-compatible API with custom base URL
+            from agno.models.openai import OpenAIChat
+            logger.info(f"🔧 [ModelManager] Initializing NVIDIA NIM model: {model_id}")
+            return OpenAIChat(
+                id=model_id,
+                api_key=api_key,
+                base_url="https://integrate.api.nvidia.com/v1"
+            )
         
         else:
             logger.error(f"🔧 [ModelManager] Unknown provider: {provider}")

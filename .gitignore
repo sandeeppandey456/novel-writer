@@ -1,32 +1,48 @@
-# Misc
-.DS_Store
-*.mov
-env_variables.yaml
-*/secret.py
-secrets/
+# Dependencies
 node_modules/
+frontend/node_modules/
 
 # Python
-*.pyc
 __pycache__/
-.pytest_cache/
-.coverage
-htmlcov/
-
-# Virtualenv
-env/
+*.py[cod]
+*$py.class
+*.so
+.Python
 venv/
-venvName/
-
-# DB
-instance/
-
-# Build files
+env/
+*.egg-info/
 dist/
 build/
-*.egg-info/
-.eggs/
-*.spec
+
+# Database
+*.db
+*.sqlite3
+
+# Environment files
+.env
+.env.local
+.env.*.local
 
 # IDE
+.vscode/
 .idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+frontend/dist/
+frontend/build/
+
+# Misc
+*.bak
+*.tmp
+.cache/

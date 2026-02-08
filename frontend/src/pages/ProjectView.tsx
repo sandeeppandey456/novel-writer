@@ -13,7 +13,10 @@ import {
     Clock,
     ArrowRight,
     Play,
-    FileText
+    FileText,
+    Users,
+    Map,
+    BarChart3
 } from 'lucide-react'
 
 const statusLabels: Record<string, string> = {
@@ -174,6 +177,51 @@ export default function ProjectView() {
                 <InfoCard label="Chapters" value={`${project.num_chapters}`} />
                 <InfoCard label="Words/Chapter" value={`${project.chapter_word_count.toLocaleString()}`} />
                 <InfoCard label="Model" value={`${project.llm_provider} / ${project.llm_model}`} />
+            </div>
+
+            {/* Feature Navigation */}
+            <div className="grid grid-cols-3 gap-4 mb-8">
+                <Link
+                    to={`/project/${projectId}/characters`}
+                    className="glass-card p-5 flex items-center gap-4 card-hover group"
+                >
+                    <div className="p-3 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 group-hover:from-purple-500/30 group-hover:to-pink-500/30 transition-all">
+                        <Users className="w-6 h-6 text-purple-400" />
+                    </div>
+                    <div>
+                        <h3 className="font-semibold text-surface-100 group-hover:text-purple-400 transition-colors">Characters</h3>
+                        <p className="text-sm text-surface-400">Manage character profiles</p>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-surface-500 ml-auto group-hover:text-purple-400 group-hover:translate-x-1 transition-all" />
+                </Link>
+
+                <Link
+                    to={`/project/${projectId}/world`}
+                    className="glass-card p-5 flex items-center gap-4 card-hover group"
+                >
+                    <div className="p-3 rounded-xl bg-gradient-to-br from-teal-500/20 to-emerald-500/20 group-hover:from-teal-500/30 group-hover:to-emerald-500/30 transition-all">
+                        <Map className="w-6 h-6 text-teal-400" />
+                    </div>
+                    <div>
+                        <h3 className="font-semibold text-surface-100 group-hover:text-teal-400 transition-colors">World Building</h3>
+                        <p className="text-sm text-surface-400">Locations, timeline, lore</p>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-surface-500 ml-auto group-hover:text-teal-400 group-hover:translate-x-1 transition-all" />
+                </Link>
+
+                <Link
+                    to={`/project/${projectId}/analytics`}
+                    className="glass-card p-5 flex items-center gap-4 card-hover group"
+                >
+                    <div className="p-3 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 group-hover:from-blue-500/30 group-hover:to-cyan-500/30 transition-all">
+                        <BarChart3 className="w-6 h-6 text-blue-400" />
+                    </div>
+                    <div>
+                        <h3 className="font-semibold text-surface-100 group-hover:text-blue-400 transition-colors">Analytics</h3>
+                        <p className="text-sm text-surface-400">Writing statistics & goals</p>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-surface-500 ml-auto group-hover:text-blue-400 group-hover:translate-x-1 transition-all" />
+                </Link>
             </div>
 
             {/* Action cards */}
